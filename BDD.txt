@@ -1,0 +1,44 @@
+Base de données locale SQLite – COACHS & MOI
+============================================
+
+La base est un fichier unique : data/coach_application.sqlite
+Aucun serveur MySQL à installer ou lancer. PHP crée le fichier et les tables
+automatiquement au premier chargement d’une page qui utilise config.php.
+
+Tables créées automatiquement par config.php :
+----------------------------------------------
+
+-- Formulaire "Nous rejoindre"
+CREATE TABLE users (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(100) NOT NULL,
+    role TEXT NOT NULL CHECK(role IN ('coach', 'membre')),
+    phone VARCHAR(20),
+    bio TEXT,
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Comptes clients (connexion / inscription)
+CREATE TABLE site_users (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    username VARCHAR(100) NOT NULL,
+    email VARCHAR(100) NOT NULL UNIQUE,
+    password VARCHAR(255) NOT NULL,
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Réservations (liées à un utilisateur connecté)
+CREATE TABLE reservations (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER NOT NULL,
+    sport VARCHAR(100) NOT NULL,
+    date DATE NOT NULL,
+    time TEXT NOT NULL,
+    comment TEXT,
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES site_users(id)
+);
+
+Pour réinitialiser la base : supprimer le fichier data/coach_application.sqlite
+puis recharger une page du site (les tables seront recréées vides).

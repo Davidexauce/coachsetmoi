@@ -1,0 +1,6 @@
+data/*.sqlite
+data/*.db
+data/*.log
+
+.DS_Store
+
